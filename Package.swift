@@ -9,6 +9,7 @@ let package = Package(
     products: [
         .library(name: "WorkbenchKit", targets: ["WorkbenchKit"]),
         .library(name: "WorkbenchPluginSettings", targets: ["WorkbenchPluginSettings"]),
+        .library(name: "WorkbenchPluginCommand", targets: ["WorkbenchPluginCommand"]),
         .executable(name: "WorkbenchApp", targets: ["WorkbenchApp"]),
     ],
     targets: [
@@ -18,9 +19,13 @@ let package = Package(
 
         // 插件层：每个插件只依赖 Kit，插件之间互不依赖。
         .target(name: "WorkbenchPluginSettings", dependencies: ["WorkbenchKit"]),
+        .target(name: "WorkbenchPluginCommand", dependencies: ["WorkbenchKit"]),
 
         // 组合根：装配宿主 + 注册插件。唯一「知道所有插件」的地方。
-        .target(name: "WorkbenchFactory", dependencies: ["WorkbenchKit", "WorkbenchPluginSettings"]),
+        .target(
+            name: "WorkbenchFactory",
+            dependencies: ["WorkbenchKit", "WorkbenchPluginSettings", "WorkbenchPluginCommand"]
+        ),
 
         // 应用壳：只负责场景与界面骨架，内容全部来自宿主汇总的插件贡献。
         .executableTarget(
