@@ -11,6 +11,7 @@ let package = Package(
         .library(name: "WorkbenchPluginSettings", targets: ["WorkbenchPluginSettings"]),
         .library(name: "WorkbenchPluginCommand", targets: ["WorkbenchPluginCommand"]),
         .library(name: "WorkbenchPluginNotes", targets: ["WorkbenchPluginNotes"]),
+        .library(name: "WorkbenchPluginAgent", targets: ["WorkbenchPluginAgent"]),
         .executable(name: "WorkbenchApp", targets: ["WorkbenchApp"]),
     ],
     targets: [
@@ -22,6 +23,7 @@ let package = Package(
         .target(name: "WorkbenchPluginSettings", dependencies: ["WorkbenchKit"]),
         .target(name: "WorkbenchPluginCommand", dependencies: ["WorkbenchKit"]),
         .target(name: "WorkbenchPluginNotes", dependencies: ["WorkbenchKit"]),
+        .target(name: "WorkbenchPluginAgent", dependencies: ["WorkbenchKit"]),
 
         // 组合根：装配宿主 + 注册插件。唯一「知道所有插件」的地方。
         .target(
@@ -31,6 +33,7 @@ let package = Package(
                 "WorkbenchPluginSettings",
                 "WorkbenchPluginCommand",
                 "WorkbenchPluginNotes",
+                "WorkbenchPluginAgent",
             ]
         ),
 
@@ -44,6 +47,10 @@ let package = Package(
         .testTarget(
             name: "WorkbenchPluginNotesTests",
             dependencies: ["WorkbenchPluginNotes", "WorkbenchKit"]
+        ),
+        .testTarget(
+            name: "WorkbenchPluginAgentTests",
+            dependencies: ["WorkbenchPluginAgent", "WorkbenchKit"]
         ),
     ],
     swiftLanguageModes: [.v6]

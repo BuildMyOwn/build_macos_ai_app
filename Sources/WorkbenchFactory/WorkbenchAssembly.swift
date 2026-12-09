@@ -1,4 +1,5 @@
 import WorkbenchKit
+import WorkbenchPluginAgent
 import WorkbenchPluginCommand
 import WorkbenchPluginNotes
 import WorkbenchPluginSettings
@@ -42,6 +43,7 @@ public enum WorkbenchAssembly {
             SettingsPlugin(),
             CommandPlugin(),
             NotesPlugin(),
+            AgentPlugin(),
         ]
     }
 }
