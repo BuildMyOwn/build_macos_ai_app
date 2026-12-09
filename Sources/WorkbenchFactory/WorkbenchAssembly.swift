@@ -1,4 +1,5 @@
 import WorkbenchKit
+import WorkbenchPluginSettings
 
 /// 组合根：把宿主和插件装配起来。
 ///
@@ -35,6 +36,8 @@ public enum WorkbenchAssembly {
 
     /// 插件清单：唯一的显式列表。新增插件 = 在这里加一行。
     public static func makePlugins() -> [any WorkbenchPlugin] {
-        []
+        [
+            SettingsPlugin(),
+        ]
     }
 }
