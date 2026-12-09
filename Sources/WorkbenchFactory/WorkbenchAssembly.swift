@@ -1,5 +1,6 @@
 import WorkbenchKit
 import WorkbenchPluginCommand
+import WorkbenchPluginNotes
 import WorkbenchPluginSettings
 
 /// 组合根：把宿主和插件装配起来。
@@ -40,6 +41,7 @@ public enum WorkbenchAssembly {
         [
             SettingsPlugin(),
             CommandPlugin(),
+            NotesPlugin(),
         ]
     }
 }
