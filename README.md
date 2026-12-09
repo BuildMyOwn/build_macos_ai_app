@@ -19,7 +19,7 @@ swift run WorkbenchApp   # 启动应用
 swift run WorkbenchShots # 把壳视图渲染成 docs/screenshots/*.png
 ```
 
-`swift run WorkbenchShots [输出目录]` 与 App 共用同一批壳视图（`WorkbenchUI`），只是把设置换成独立 suite、把笔记插件换成内存存储，所以截图不会碰到你的真实设置与 `~/Library/Application Support`。渲染结果在 [`docs/screenshots/`](docs/screenshots/)。
+`swift run WorkbenchShots [输出目录]` 与 App 共用同一批壳视图（`WorkbenchUI`），只是把设置换成独立 suite、把笔记插件换成内存存储，所以截图不会碰到你的真实设置与 `~/Library/Application Support`。仓库不提交截图：在有图形会话的机器上运行上面那条命令即可重新生成到 `docs/screenshots/`（无窗口会话下 AppKit 画不出内容，只会得到空白图）。
 
 ## 目录结构
 
@@ -38,11 +38,14 @@ Tests/
   WorkbenchPluginAgentTests/   Agent 循环测试
 ```
 
-依赖方向只有一条：
+依赖方向只有两条：
 
 ```
-Kit ← Plugin ← Factory ← UI ← App
+Kit ← Plugin ← Factory ← App
+Kit ← UI ← App
 ```
+
+`WorkbenchUI` 只依赖 `WorkbenchKit`，与插件和组合根都无关；`WorkbenchApp` 同时依赖 `WorkbenchFactory`、`WorkbenchUI` 与 `WorkbenchKit`，但不依赖任何具体插件。
 
 插件之间互不依赖。这条规则不靠自觉——`Tests/WorkbenchArchitectureTests/ArchitectureRulesTests.swift` 每次 `swift test` 都会重新解析 `Package.swift` 并扫描插件源码，谁加了反向依赖，测试立刻变红。
 
