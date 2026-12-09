@@ -18,20 +18,27 @@ public final class NotesPlugin: WorkbenchPlugin {
     private var context: PluginContext?
     private var viewModel: NotesViewModel?
     private var subscriptions: [EventSubscription] = []
+    /// 注入的存储实现；为 nil 时用 Application Support 下的 JSON 文件。
+    private let injectedStore: (any NoteStoring)?
 
-    public init() {}
+    public init(store: (any NoteStoring)? = nil) {
+        self.injectedStore = store
+    }
 
     public func activate(context: PluginContext) throws {
         self.context = context
-        self.viewModel = NotesViewModel(
-            store: NoteStore(fileURL: NoteStore.applicationSupportFileURL()),
+        let viewModel = NotesViewModel(
+            store: injectedStore ?? NoteStore(fileURL: NoteStore.applicationSupportFileURL()),
             eventBus: context.eventBus
         )
+        self.viewModel = viewModel
         subscriptions.append(
             context.eventBus.subscribe(NewNoteRequested.self) { [weak self] event in
                 Task { await self?.viewModel?.createNote(title: event.title) }
             }
         )
+        // 预加载一次，界面出现时列表已经有内容。
+        Task { await viewModel.reload() }
         context.logger.info("笔记插件已启动")
     }
 

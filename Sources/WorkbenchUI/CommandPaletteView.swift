@@ -6,12 +6,16 @@ import WorkbenchKit
 /// 课程要点：面板不持有命令，也不直接调用插件。它拿到的是 `Command` 值，
 /// 执行时走 `host.execute(commandID:)`——宿主负责确认命令仍然存在、
 /// 所属插件仍然启用。
-struct CommandPaletteView: View {
-    let host: PluginHost
+public struct CommandPaletteView: View {
+    public let host: PluginHost
 
     @Environment(\.dismiss) private var dismiss
     @State private var query = ""
     @State private var errorMessage: String?
+
+    public init(host: PluginHost) {
+        self.host = host
+    }
 
     private var filteredCommands: [Command] {
         let all = host.commands
@@ -19,7 +23,7 @@ struct CommandPaletteView: View {
         return all.filter { $0.title.localizedCaseInsensitiveContains(query) }
     }
 
-    var body: some View {
+    public var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             TextField("搜索命令", text: $query)
                 .textFieldStyle(.roundedBorder)

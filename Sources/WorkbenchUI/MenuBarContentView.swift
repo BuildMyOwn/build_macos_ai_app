@@ -3,10 +3,14 @@ import SwiftUI
 import WorkbenchKit
 
 /// 菜单栏展开内容：插件贡献的条目 + 固定的退出项。
-struct MenuBarContentView: View {
-    let host: PluginHost
+public struct MenuBarContentView: View {
+    public let host: PluginHost
 
-    var body: some View {
+    public init(host: PluginHost) {
+        self.host = host
+    }
+
+    public var body: some View {
         if host.menuBarItems.isEmpty {
             Text("没有插件贡献菜单栏条目")
         } else {

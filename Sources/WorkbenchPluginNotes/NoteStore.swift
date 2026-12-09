@@ -21,6 +21,21 @@ public enum NoteStoreError: Error, LocalizedError, Sendable {
     }
 }
 
+/// 内存实现：预览、截图与不落盘的测试用。
+public actor InMemoryNoteStore: NoteStoring {
+    private var notes: [Note]
+
+    public init(notes: [Note] = []) {
+        self.notes = notes
+    }
+
+    public func load() async throws -> [Note] { notes }
+
+    public func save(_ notes: [Note]) async throws {
+        self.notes = notes
+    }
+}
+
 /// 把笔记存成 Application Support 下的一个 JSON 文件。
 ///
 /// 用 `actor` 是为了让文件读写离开主线程；`async` 签名本身也提醒调用方：

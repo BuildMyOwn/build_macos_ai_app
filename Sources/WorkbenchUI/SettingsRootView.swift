@@ -2,12 +2,17 @@ import SwiftUI
 import WorkbenchKit
 
 /// 设置窗口：左侧是插件贡献的设置面板，右侧是选中面板的视图。
-struct SettingsRootView: View {
-    let host: PluginHost
+public struct SettingsRootView: View {
+    public let host: PluginHost
 
     @State private var selection: String?
 
-    var body: some View {
+    public init(host: PluginHost, initialSelection: String? = nil) {
+        self.host = host
+        _selection = State(initialValue: initialSelection)
+    }
+
+    public var body: some View {
         NavigationSplitView {
             List(host.settingsPanels, selection: $selection) { panel in
                 Label(panel.title, systemImage: panel.systemImage)

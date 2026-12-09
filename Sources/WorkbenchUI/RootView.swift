@@ -3,14 +3,21 @@ import SwiftUI
 import WorkbenchKit
 
 /// 主窗口：左侧是插件贡献的侧边栏条目，右侧是选中条目的视图。
-struct RootView: View {
-    let host: PluginHost
+public struct RootView: View {
+    public let host: PluginHost
 
     @State private var selection: String?
     @State private var isShowingPalette = false
     @State private var openSettingsSubscription: EventSubscription?
 
-    var body: some View {
+    /// - Parameter initialSelection: 初始选中的侧边栏条目 id。App 传 nil（不预选），
+    ///   截图工具会传一个条目 id，好让右侧有内容可拍。
+    public init(host: PluginHost, initialSelection: String? = nil) {
+        self.host = host
+        _selection = State(initialValue: initialSelection)
+    }
+
+    public var body: some View {
         NavigationSplitView {
             List(host.sidebarItems, selection: $selection) { item in
                 Label(item.title, systemImage: item.systemImage)

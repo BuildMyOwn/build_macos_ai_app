@@ -12,21 +12,25 @@ import WorkbenchPluginSettings
 ///
 /// 依赖方向（任何反向 import 都是架构错误）：
 ///
-///     Kit ← Plugin ← Factory ← App
+///     Kit ← Plugin ← Factory ← UI ← App
 ///
-/// 插件之间不互相 import；Factory 依赖全部插件；App 只依赖 Factory 与 Kit。
+/// 插件之间不互相 import；Factory 依赖全部插件；UI 只依赖 Kit；
+/// App 只依赖 Factory 与 UI。
 @MainActor
 public enum WorkbenchAssembly {
     /// 装配一个已经注册好插件的宿主。
     ///
-    /// - Parameter settings: 设置存储。测试与截图工具会传入独立的 suite，
-    ///   避免读到真实用户设置。
+    /// - Parameters:
+    ///   - settings: 设置存储。测试与截图工具会传入独立的 suite，避免读到真实用户设置。
+    ///   - plugins: 插件清单。默认用 `makePlugins()`；截图工具会传入同一批插件，
+    ///     只是把笔记插件的存储换成内存实现。
     public static func makeHost(
         settings: SettingsStore = SettingsStore(),
-        logger: WorkbenchLogger = WorkbenchLogger(category: .app)
+        logger: WorkbenchLogger = WorkbenchLogger(category: .app),
+        plugins: [any WorkbenchPlugin] = makePlugins()
     ) -> PluginHost {
         let host = PluginHost(settings: settings, logger: logger)
-        for plugin in makePlugins() {
+        for plugin in plugins {
             do {
                 try host.register(plugin)
             } catch {
